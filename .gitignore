@@ -34,3 +34,4 @@ build/
 *.mv.db
 target/
 
+.DS_Store
