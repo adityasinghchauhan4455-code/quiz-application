@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Questions')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container">
+  <p><a th:href="@{/teacher}">&larr; Back to dashboard</a></p>
+  <h2 th:text="${subject.name}">Subject</h2>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Subject Settings</h3>
+      <form th:action="@{'/teacher/subject/' + ${subject.id} + '/update'}" method="post">
+        <input th:replace="~{fragments :: csrf}">
+        <label>Name</label>
+        <input type="text" name="name" th:value="${subject.name}" required maxlength="100">
+        <label>Description</label>
+        <input type="text" name="description" th:value="${subject.description}" maxlength="300">
+        <div class="two-col">
+          <div><label>Time limit (min)</label><input type="number" name="timeLimit" th:value="${subject.timeLimitMinutes}" min="1" max="180" required></div>
+          <div><label>Pass %</label><input type="number" name="passPercentage" th:value="${subject.passPercentage}" min="1" max="100" required></div>
+        </div>
+        <button class="btn" type="submit">Save Settings</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Add New Question</h3>
+      <form th:action="@{'/teacher/subject/' + ${subject.id} + '/question'}" method="post">
+        <input th:replace="~{fragments :: csrf}">
+        <label>Question</label>
+        <textarea name="text" rows="3" required maxlength="1000"></textarea>
+        <div class="two-col">
+          <div><label>Option A</label><input type="text" name="a" required></div>
+          <div><label>Option B</label><input type="text" name="b" required></div>
+          <div><label>Option C</label><input type="text" name="c" required></div>
+          <div><label>Option D</label><input type="text" name="d" required></div>
+        </div>
+        <label>Correct Answer</label>
+        <select name="correct">
+          <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+        </select>
+        <label>Explanation <span class="muted">(optional, shown to the student after the quiz)</span></label>
+        <textarea name="explanation" rows="2" maxlength="1000"></textarea>
+        <button class="btn" type="submit">Add Question</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>All Questions (<span th:text="${subject.questionCount}">0</span>)</h3>
+    <p class="muted" th:if="${#lists.isEmpty(subject.questions)}">No questions yet.</p>
+    <div class="row" th:each="q, i : ${subject.questions}">
+      <div>
+        <b th:text="${i.count} + '. ' + ${q.questionText}"></b><br>
+        <span class="muted" th:text="'A) ' + ${q.optionA} + '   B) ' + ${q.optionB} + '   C) ' + ${q.optionC} + '   D) ' + ${q.optionD}"></span><br>
+        <span class="correct-text" th:text="'Correct answer: ' + ${q.correctLetter()}"></span>
+        <div class="muted" th:if="${q.explanation}" th:text="'Explanation: ' + ${q.explanation}"></div>
+      </div>
+      <div class="actions">
+        <a class="btn small" th:href="@{'/teacher/question/' + ${q.id} + '/edit'}">Edit</a>
+        <form th:action="@{'/teacher/question/' + ${q.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this question?')">
+          <input th:replace="~{fragments :: csrf}">
+          <button class="btn small red" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

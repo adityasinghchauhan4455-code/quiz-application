@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Results')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container">
+  <h2>Student Results</h2>
+  <div class="card">
+    <form th:action="@{/teacher/results}" method="get" class="filter">
+      <select name="subject">
+        <option value="">All subjects</option>
+        <option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == subjectId}"></option>
+      </select>
+      <input type="text" name="student" th:value="${student}" placeholder="Search student name">
+      <button class="btn" type="submit">Filter</button>
+      <a class="btn grey" th:href="@{/teacher/results}">Reset</a>
+      <a class="btn green" th:href="@{/teacher/results/export(subject=${subjectId},student=${student})}">⬇ Export CSV</a>
+    </form>
+    <p class="muted" th:text="${#lists.size(results)} + ' attempts · average ' + ${average} + '% · pass rate ' + ${passRate} + '%'"></p>
+  </div>
+
+  <div class="card">
+    <p class="muted" th:if="${#lists.isEmpty(results)}">No results found.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(results)}">
+      <table>
+        <tr><th>Student</th><th>Subject</th><th>Score</th><th>Status</th><th>Time</th><th>Date</th><th></th></tr>
+        <tr th:each="r : ${results}">
+          <td th:text="${r.studentName}"></td>
+          <td th:text="${r.subjectName}"></td>
+          <td th:text="${r.score} + ' / ' + ${r.total} + ' (' + ${r.percentage} + '%)'"></td>
+          <td><span class="badge" th:classappend="${r.passed} ? 'pass' : 'fail'" th:text="${r.passed} ? 'PASS' : 'FAIL'"></span></td>
+          <td th:text="${r.timeTakenDisplay}"></td>
+          <td th:text="${#temporals.format(r.takenAt, 'dd MMM yyyy HH:mm')}"></td>
+          <td><a class="btn small" th:href="@{'/teacher/results/' + ${r.id}}">Review</a></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

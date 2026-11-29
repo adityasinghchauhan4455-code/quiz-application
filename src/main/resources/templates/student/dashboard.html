@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Student Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container">
+  <h2>Welcome, <span th:text="${name}">student</span> 👋</h2>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="stats">
+    <div class="stat"><span class="num" th:text="${attempts}">0</span><span class="muted">Quizzes taken</span></div>
+    <div class="stat"><span class="num" th:text="${average} + '%'">0%</span><span class="muted">Average score</span></div>
+    <div class="stat"><span class="num" th:text="${best} + '%'">0%</span><span class="muted">Best score</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Choose a Subject and Take the Quiz</h3>
+    <p class="muted" th:if="${#lists.isEmpty(subjects)}">The teacher has not created any subjects yet.</p>
+    <div class="row" th:each="s : ${subjects}">
+      <div>
+        <b th:text="${s.name}"></b>
+        <div class="muted" th:text="${s.questionCount} + ' questions · ' + ${s.timeLimitMinutes} + ' min · pass ' + ${s.passPercentage} + '%'"></div>
+        <div class="muted" th:if="${s.description}" th:text="${s.description}"></div>
+      </div>
+      <div class="actions">
+        <a class="btn small alt" th:href="@{'/student/leaderboard?subject=' + ${s.id}}">🏆 Leaderboard</a>
+        <a class="btn small" th:if="${s.questionCount > 0}" th:href="@{'/student/quiz/' + ${s.id}}">Start Quiz</a>
+        <span class="muted" th:if="${s.questionCount == 0}">No questions yet</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your Results</h3>
+    <p class="muted" th:if="${#lists.isEmpty(results)}">You haven't taken any quiz yet.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(results)}">
+      <table>
+        <tr><th>Subject</th><th>Score</th><th>Status</th><th>Time</th><th>Date</th><th></th></tr>
+        <tr th:each="r : ${results}">
+          <td th:text="${r.subjectName}"></td>
+          <td th:text="${r.score} + ' / ' + ${r.total} + ' (' + ${r.percentage} + '%)'"></td>
+          <td><span class="badge" th:classappend="${r.passed} ? 'pass' : 'fail'" th:text="${r.passed} ? 'PASS' : 'FAIL'"></span></td>
+          <td th:text="${r.timeTakenDisplay}"></td>
+          <td th:text="${#temporals.format(r.takenAt, 'dd MMM yyyy HH:mm')}"></td>
+          <td><a class="btn small" th:href="@{'/student/result/' + ${r.id}}">Review</a></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

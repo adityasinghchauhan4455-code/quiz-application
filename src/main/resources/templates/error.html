@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container tiny">
+  <div class="card center">
+    <h1 th:text="${status} ?: 'Oops'">Oops</h1>
+    <p th:if="${status == 403}">Your security token is missing or expired. Please go back, reload the page and try again.</p>
+    <p th:if="${status != 403}" th:text="${#strings.isEmpty(message)} ? 'Something went wrong.' : ${message}">Something went wrong.</p>
+    <a class="btn" th:href="@{/}">Go to Home</a>
+  </div>
+</div>
+</body>
+</html>

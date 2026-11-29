@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quiz')}"></head>
+<body>
+<div class="quiz-bar">
+  <div class="quiz-bar-inner">
+    <b th:text="${subject.name}">Quiz</b>
+    <span class="progress-text"><span id="answeredCount">0</span> / <span th:text="${#lists.size(questions)}">0</span> answered</span>
+    <span class="timer" id="timer">--:--</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="container">
+  <div class="card nav-card">
+    <span class="muted">Jump to question:</span>
+    <div class="qnav" id="qnav"></div>
+  </div>
+
+  <form id="quizForm" th:action="@{'/student/quiz/' + ${subject.id}}" method="post" th:attr="data-seconds=${remainingSeconds}">
+    <input th:replace="~{fragments :: csrf}">
+    <div class="card question" th:each="q, i : ${questions}" th:id="'question-' + ${i.index}">
+      <h3 th:text="${i.count} + '. ' + ${q.questionText}"></h3>
+      <label class="option" th:each="opt, st : ${q.options}">
+        <input type="radio" th:name="'q' + ${q.id}" th:value="${st.index}">
+        <span><b th:text="${#strings.substring('ABCD', st.index, st.index + 1)} + '.'"></b> <span th:text="${opt}"></span></span>
+      </label>
+    </div>
+    <button class="btn" type="submit">Submit Quiz</button>
+  </form>
+
+  <form th:action="@{'/student/quiz/' + ${subject.id} + '/cancel'}" method="post" class="cancel-form">
+    <input th:replace="~{fragments :: csrf}">
+    <button class="btn grey small" type="submit" onclick="return confirm('Leave the quiz? Your answers will be lost.')">Cancel quiz</button>
+  </form>
+</div>
+<script th:src="@{/quiz.js}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Result')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container narrow">
+  <div class="card center">
+    <h2 th:text="${result.subjectName} + ' - Result'">Result</h2>
+    <p class="muted" th:if="${teacherView}" th:text="'Student: ' + ${result.studentName}"></p>
+    <div class="score-ring" th:classappend="${result.passed} ? 'pass' : 'fail'" th:text="${result.percentage} + '%'">0%</div>
+    <div class="score" th:text="${result.score} + ' / ' + ${result.total}">0 / 0</div>
+    <p><span class="badge big" th:classappend="${result.passed} ? 'pass' : 'fail'" th:text="${result.passed} ? 'PASSED 🎉' : 'FAILED'"></span></p>
+    <p class="muted" th:text="'Time taken: ' + ${result.timeTakenDisplay} + '  ·  ' + ${#temporals.format(result.takenAt, 'dd MMM yyyy HH:mm')}"></p>
+    <a class="btn" th:href="@{${backUrl}}">Back</a>
+  </div>
+
+  <h3>Answer Review</h3>
+  <div class="card review" th:each="a, i : ${result.answers}"
+       th:classappend="${!a.answered} ? 'skipped' : (${a.correct} ? 'right' : 'wrong')">
+    <h4 th:text="${i.count} + '. ' + ${a.questionText}"></h4>
+    <div class="opt" th:each="opt, st : ${a.options}"
+         th:classappend="${st.index == a.correctOption} ? 'is-correct' : (${st.index == a.selectedOption} ? 'is-wrong' : '')">
+      <b th:text="${#strings.substring('ABCD', st.index, st.index + 1)} + '.'"></b>
+      <span th:text="${opt}"></span>
+      <em th:if="${st.index == a.correctOption}"> ✔ correct answer</em>
+      <em th:if="${st.index == a.selectedOption and st.index != a.correctOption}"> ✘ your answer</em>
+    </div>
+    <p class="muted" th:if="${!a.answered}">You did not answer this question.</p>
+    <p class="explain" th:if="${a.explanation}" th:text="'💡 ' + ${a.explanation}"></p>
+  </div>
+</div>
+</body>
+</html>

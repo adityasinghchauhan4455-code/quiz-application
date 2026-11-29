@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit Question')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container narrow">
+  <p><a th:href="@{'/teacher/subject/' + ${subjectId}}">&larr; Back to questions</a></p>
+  <div class="card">
+    <h3>Edit Question</h3>
+    <div th:replace="~{fragments :: flash}"></div>
+    <form th:action="@{'/teacher/question/' + ${question.id} + '/update'}" method="post">
+      <input th:replace="~{fragments :: csrf}">
+      <label>Question</label>
+      <textarea name="text" rows="3" required maxlength="1000" th:text="${question.questionText}"></textarea>
+      <div class="two-col">
+        <div><label>Option A</label><input type="text" name="a" th:value="${question.optionA}" required></div>
+        <div><label>Option B</label><input type="text" name="b" th:value="${question.optionB}" required></div>
+        <div><label>Option C</label><input type="text" name="c" th:value="${question.optionC}" required></div>
+        <div><label>Option D</label><input type="text" name="d" th:value="${question.optionD}" required></div>
+      </div>
+      <label>Correct Answer</label>
+      <select name="correct">
+        <option value="0" th:selected="${question.correct == 0}">A</option>
+        <option value="1" th:selected="${question.correct == 1}">B</option>
+        <option value="2" th:selected="${question.correct == 2}">C</option>
+        <option value="3" th:selected="${question.correct == 3}">D</option>
+      </select>
+      <label>Explanation</label>
+      <textarea name="explanation" rows="2" maxlength="1000" th:text="${question.explanation}"></textarea>
+      <button class="btn" type="submit">Save Changes</button>
+      <a class="btn grey" th:href="@{'/teacher/subject/' + ${subjectId}}">Cancel</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

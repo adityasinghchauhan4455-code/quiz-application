@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Leaderboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container narrow">
+  <h2>🏆 Leaderboard</h2>
+  <div class="card">
+    <form th:action="@{/student/leaderboard}" method="get" class="filter">
+      <select name="subject" onchange="this.form.submit()">
+        <option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == selected}"></option>
+      </select>
+      <noscript><button class="btn" type="submit">Show</button></noscript>
+    </form>
+    <p class="muted">Best attempt of each student. Ties are ranked by the faster time.</p>
+    <p class="muted" th:if="${#lists.isEmpty(entries)}">No attempts for this subject yet. Be the first!</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(entries)}">
+      <table>
+        <tr><th>#</th><th>Student</th><th>Score</th><th>Time</th></tr>
+        <tr th:each="e, i : ${entries}" th:classappend="${e.studentName == currentUser.username} ? 'me'">
+          <td th:text="${i.count == 1} ? '🥇' : (${i.count == 2} ? '🥈' : (${i.count == 3} ? '🥉' : ${i.count}))"></td>
+          <td th:text="${e.studentName}"></td>
+          <td th:text="${e.percentage} + '%  (' + ${e.score} + '/' + ${e.total} + ')'"></td>
+          <td th:text="${e.timeTakenDisplay}"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

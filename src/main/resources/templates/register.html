@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container tiny">
+  <div class="card">
+    <h2>Student Register</h2>
+    <div th:replace="~{fragments :: flash}"></div>
+    <form th:action="@{/register}" method="post">
+      <input th:replace="~{fragments :: csrf}">
+      <label for="username">Username <span class="muted">(3-30 letters, numbers, _ or .)</span></label>
+      <input id="username" type="text" name="username" th:value="${username}" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.]+">
+      <label for="password">Password <span class="muted">(min 6 characters)</span></label>
+      <input id="password" type="password" name="password" required minlength="6">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" type="password" name="confirm" required minlength="6">
+      <button class="btn" type="submit">Register</button>
+      <a class="btn grey" th:href="@{/login/student}">Back</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

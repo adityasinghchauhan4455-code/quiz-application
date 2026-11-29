@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | QuizMaster'">QuizMaster</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <script th:src="@{/app.js}"></script>
+</head>
+<body>
+
+<input th:fragment="csrf" type="hidden" name="_csrf" th:value="${csrfToken}">
+
+<nav th:fragment="navbar" class="navbar">
+  <a class="brand" th:href="@{/}">🎓 QuizMaster</a>
+  <div class="nav-links">
+    <th:block th:if="${currentUser != null and currentUser.teacher}">
+      <a th:href="@{/teacher}">Dashboard</a>
+      <a th:href="@{/teacher/results}">Results</a>
+    </th:block>
+    <th:block th:if="${currentUser != null and currentUser.student}">
+      <a th:href="@{/student}">Dashboard</a>
+      <a th:href="@{/student/leaderboard}">Leaderboard</a>
+      <a th:href="@{/student/profile}">Profile</a>
+    </th:block>
+    <button type="button" id="themeToggle" class="icon-btn" title="Toggle dark mode">🌓</button>
+    <form th:if="${currentUser != null}" th:action="@{/logout}" method="post" class="logout-form">
+      <input th:replace="~{fragments :: csrf}">
+      <button class="link-btn" type="submit">Logout (<span th:text="${currentUser.username}">user</span>)</button>
+    </form>
+  </div>
+</nav>
+
+<div th:fragment="flash">
+  <div class="alert success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>

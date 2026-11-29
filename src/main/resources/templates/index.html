@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container narrow">
+  <div class="hero card center">
+    <h1>🎓 QuizMaster</h1>
+    <p class="muted">Create quizzes, take timed tests, track your progress.</p>
+    <div class="home-buttons">
+      <a class="btn big" th:href="@{/login/teacher}">👩‍🏫 Teacher Login</a>
+      <a class="btn big alt" th:href="@{/login/student}">🎒 Student Login</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
