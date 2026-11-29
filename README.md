@@ -99,13 +99,12 @@ mvn test
 
 ## Team & Collaboration
 See **GITHUB_GUIDE.md** for the branching strategy, commit conventions and a ready-made work split.
-
 | Member | Responsibility |
 |---|---|
-| _Name 1_ | Backend: entities, repositories, services |
-| _Name 2_ | Controllers, security (BCrypt, CSRF, interceptor) |
-| _Name 3_ | UI: Thymeleaf templates, CSS, quiz timer JavaScript |
-| _Name 4_ | Testing, documentation, README, presentation |
+| Aditya Singh Chauhan | Backend core (entities, repositories, QuizService: grading, timer, leaderboard, CSV export) and UI (Thymeleaf templates, CSS, dark mode, quiz timer JavaScript) |
+| Anushka | Login/register logic (UserService), controllers, security (BCrypt, CSRF, AuthInterceptor, role-based access) |
+| Ashish Kumar Attri | Testing (JUnit, Mockito, MockMvc), documentation, README, demo and presentation |
+
 
 ## Tech stack
 Java 17 · Spring Boot 3.3 · Spring MVC · Spring Data JPA (Hibernate) · Thymeleaf · H2 / MySQL · BCrypt (spring-security-crypto) · HTML5 / CSS3 / vanilla JavaScript
